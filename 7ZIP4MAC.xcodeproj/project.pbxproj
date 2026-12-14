@@ -18,6 +18,7 @@
 		1FE15A9C444076E4A900EE79 /* CompressionFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E20B709BB37C4BFA8D2A735 /* CompressionFlow.swift */; };
 		227E0FF6EA6BBD567F061311 /* xar.icns in Resources */ = {isa = PBXBuildFile; fileRef = D2DDBC46ED15197B08A63254 /* xar.icns */; };
 		28E2B77AEFA2A1246374FE3A /* EntryIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7193253F84D3E8B6FEF6F919 /* EntryIcon.swift */; };
+		41C349E7807D238A390B83B5 /* vol.icns in Resources */ = {isa = PBXBuildFile; fileRef = 44AA2A065E54C2C392CA0FD0 /* vol.icns */; };
 		2B0A25EF0BE721B9248F3FA2 /* ar.icns in Resources */ = {isa = PBXBuildFile; fileRef = 226F44E8D6FE9C80B429A585 /* ar.icns */; };
 		305685237A3C663BC0AB31D6 /* SingleInstance.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA2B90A52E60D3C3E4940FC8 /* SingleInstance.swift */; };
 		330E32598E00705BEB44506C /* chm.icns in Resources */ = {isa = PBXBuildFile; fileRef = D97D715A29772E743467CA28 /* chm.icns */; };
@@ -97,6 +98,7 @@
 		0E6C096B6D51BFE041D9520E /* xz.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = xz.icns; sourceTree = "<group>"; };
 		11FA1E7AB7410650A2798451 /* ArchiveEntry+Display.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ArchiveEntry+Display.swift"; sourceTree = "<group>"; };
 		154B114D2C69CDCE9D6D881E /* rpm.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = rpm.icns; sourceTree = "<group>"; };
+		44AA2A065E54C2C392CA0FD0 /* vol.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = vol.icns; sourceTree = "<group>"; };
 		226F44E8D6FE9C80B429A585 /* ar.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = ar.icns; sourceTree = "<group>"; };
 		255F3D93BBEFD8490F558E89 /* QuickLookPreviewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickLookPreviewer.swift; sourceTree = "<group>"; };
 		26B3E1ABB4CFB41D22097914 /* qcow.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = qcow.icns; sourceTree = "<group>"; };
@@ -288,6 +290,7 @@
 				B4F3712E8650F183095BA7A0 /* 7z.icns */,
 				994F42CA504DD7D312DE26D9 /* apfs.icns */,
 				226F44E8D6FE9C80B429A585 /* ar.icns */,
+				44AA2A065E54C2C392CA0FD0 /* vol.icns */,
 				BC9AFB73FF1987FCD7788887 /* arj.icns */,
 				5B7823ED623BF68AEB7AD010 /* bz2.icns */,
 				F96289F7A30BAD1E8DBDEDAB /* cab.icns */,
@@ -440,6 +443,7 @@
 				5CD4069DB82A1B123052F19C /* Engine in Resources */,
 				F0608BED7D94BBB712C84EE2 /* apfs.icns in Resources */,
 				2B0A25EF0BE721B9248F3FA2 /* ar.icns in Resources */,
+				41C349E7807D238A390B83B5 /* vol.icns in Resources */,
 				ED7C44399E734A5E77E654FE /* arj.icns in Resources */,
 				7F1DDA3E80ADAAB20C2E8B84 /* bz2.icns in Resources */,
 				932F4E4E49694DBC646FF31C /* cab.icns in Resources */,
@@ -612,7 +616,7 @@
 				ARCHS = x86_64;
 				VALID_ARCHS = x86_64;
 				ONLY_ACTIVE_ARCH = NO;
-				MARKETING_VERSION = 1.8.1;
+				MARKETING_VERSION = 1.8.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.jensyleo.sevenzip4mac;
 				PRODUCT_NAME = 7ZIP4MAC;
 				SDKROOT = macosx;
@@ -706,7 +710,7 @@
 				ARCHS = x86_64;
 				VALID_ARCHS = x86_64;
 				ONLY_ACTIVE_ARCH = NO;
-				MARKETING_VERSION = 1.8.1;
+				MARKETING_VERSION = 1.8.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.jensyleo.sevenzip4mac;
 				PRODUCT_NAME = 7ZIP4MAC;
 				SDKROOT = macosx;

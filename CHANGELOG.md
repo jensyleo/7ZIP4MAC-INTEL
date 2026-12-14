@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.8.2] — Split archive volumes
+
+Ported from base v1.7.41.
+
+### Added
+- Multi-volume archives are recognised by every one of their volumes: `name.7z.001`…`.999`, `name.zip.001`, and the numbered volumes `.r00`–`.r99` (RAR, old style), `.a01`–`.a99` (ARJ) and `.z01`–`.z99` (split ZIP) get their own icon and are offered in "Open With" and the open panel. Settings ▸ File Types has two new entries for them, left out of the recommended set so they are never switched on for you.
+- Opening any volume other than the first opens the whole set through the first volume beside it: `name.7z.002` → `name.7z.001`, `name.part2.rar` → `name.part1.rar` (keeping the zero padding), `name.r00` → `name.rar`, `name.a01` → `name.arj`. Selecting several volumes of one set and opening them together opens the archive once.
+- The redirect only applies to these naming forms: a bare `name.001` or `video.mkv.001` made by another tool is left alone.
+
+### Note
+- macOS tells file types apart by the last extension only, so it offers the app for any file ending in a volume number; the app makes the difference itself when opening.
+
 ## [1.8.1] — Steady progress bar
 
 Ported from base v1.7.40.

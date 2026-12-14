@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import SevenZipKit
 
 /// Bridges AppKit's "open these documents" delegate callback — fired when
 /// Finder delivers a double-click/"Open With" event to an already-running
@@ -87,9 +88,14 @@ struct SevenZip4MacApp: App {
                     }
                     windows.showMainWindow = { openWindow(id: "main") }
                     appDelegate.onOpenFiles = { urls in
+                        // Several volumes of one split archive opened together
+                        // open that archive once, through its first volume.
+                        var seen = Set<URL>()
                         for url in urls {
                             if case .openArchive(let archiveURL)? = AppURLRouter.command(for: url) {
-                                windows.open(archiveURL)
+                                let first = SplitVolumes.firstVolume(for: archiveURL)
+                                guard seen.insert(first).inserted else { continue }
+                                windows.open(first)
                             }
                         }
                     }
