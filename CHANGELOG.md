@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.8.3] — Extract panel opens beside the archive
+
+Ported from base v1.7.42.
+
+### Changed
+- Extract and Extract All now open their "where to extract" panel in the folder the archive itself is in, instead of wherever the panel was last left, so a plain Return extracts beside the archive. The panel still lets you pick any other folder.
+
 ## [1.8.2] — Split archive volumes
 
 Ported from base v1.7.41.
