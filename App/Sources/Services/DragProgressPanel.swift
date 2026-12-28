@@ -16,6 +16,7 @@ final class DragTransferState: ObservableObject {
     private var names: [UUID: String] = [:]
     private var aggregator = ProgressAggregator()
     private var finishedCount = 0
+    private var isCancelling = false
     private var latestFile: String?
     private var estimator = RateEstimator()
 
@@ -33,6 +34,13 @@ final class DragTransferState: ObservableObject {
         refresh()
     }
 
+    /// The item could not be renamed into place and is being copied: one more stage.
+    func startCopy(_ id: UUID) {
+        aggregator.addPhase(id)
+        aggregator.startNextPhase(id)
+        refresh(force: true)
+    }
+
     func setCancel(_ id: UUID, _ handler: (() -> Void)?) {
         cancelHandlers[id] = handler
     }
@@ -45,6 +53,8 @@ final class DragTransferState: ObservableObject {
 
     /// The panel's single Cancel button stops every item of the drag.
     func cancelAll() {
+        isCancelling = true
+        refresh(force: true)
         for handler in cancelHandlers.values { handler() }
     }
 
@@ -88,7 +98,9 @@ final class DragTransferState: ObservableObject {
             estimatedTimeRemaining: remaining,
             currentFile: latestFile
         )
-        if names.count == 1, let only = names.values.first {
+        if isCancelling {
+            title = "Cancelling…"
+        } else if names.count == 1, let only = names.values.first {
             title = "Extracting \(only)"
         } else {
             let done = finishedCount > 0 ? " — \(finishedCount) done" : ""
@@ -118,6 +130,10 @@ final class DragTransferItem {
     /// can actually stop it instead of just sitting there unwired.
     var onCancel: (() -> Void)? {
         didSet { state.setCancel(id, onCancel) }
+    }
+
+    func startCopy() {
+        state.startCopy(id)
     }
 
     func report(_ info: ProgressInfo) {

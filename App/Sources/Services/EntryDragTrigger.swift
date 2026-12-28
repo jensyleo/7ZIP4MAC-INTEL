@@ -68,27 +68,35 @@ private final class ArchiveEntryFilePromiseProvider: NSFilePromiseProvider, NSFi
                 // extra ones back so only a couple hit the archive together.
                 try await panelController.acquireSlot()
                 defer { panelController.releaseSlot() }
-                let extractedURL = try await DragOut.extract(
+                let staged = try await DragOut.extractStaged(
                     entryPath: entryPath, archiveURL: archiveURL, password: password,
+                    stagingIn: url.deletingLastPathComponent(),
                     totalUncompressedSize: totalUncompressedSize,
                     progress: { info in
                         Task { @MainActor in item.report(info) }
                     }
                 )
+                defer { try? FileManager.default.removeItem(at: staged.staging) }
                 if Task.isCancelled { throw CancellationError() }
                 if FileManager.default.fileExists(atPath: url.path) {
                     try FileManager.default.removeItem(at: url)
                 }
-                do {
-                    try FileManager.default.moveItem(at: extractedURL, to: url)
-                } catch {
-                    // Across volumes a move is a full copy, which some network
-                    // shares (Samba) refuse while copying metadata, leaving a
-                    // 0-byte file; copy just the contents instead.
-                    try? FileManager.default.removeItem(at: url)
-                    try ResilientCopy.copyItem(at: extractedURL, to: url)
-                    try? FileManager.default.removeItem(at: extractedURL)
-                }
+                try await DragOut.move(
+                    from: staged.item, to: url,
+                    onCopyStart: { item.startCopy() },
+                    progress: { copied in
+                        Task { @MainActor in
+                            item.report(ProgressInfo(
+                                fractionCompleted: 0,
+                                processedBytes: copied,
+                                totalBytes: max(totalUncompressedSize, copied),
+                                bytesPerSecond: 0,
+                                estimatedTimeRemaining: nil,
+                                currentFile: nil
+                            ))
+                        }
+                    }
+                )
                 completionHandler(nil)
             } catch {
                 // Whatever is at `url` now is a partial copy (the spot was

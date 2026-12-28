@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.8.4] — Drag-out written once, cancel that works
+
+Ported from base v1.7.43.
+
+### Fixed
+- Dragging a large entry to a network share no longer extracts it to the Mac first and copies it again: it is extracted into a hidden staging folder beside its destination and renamed into place, so the bar follows the extraction from 0 to 100%. If that folder cannot be written, the old route is used with a copy that reports the bytes it writes.
+- Cancel now stops a drag-out while it is working: the copy checks for it between pieces and removes what it wrote, 7-Zip is force-ended if it has not stopped two seconds after Cancel, and the panel reads "Cancelling…" at once. No staging folder is left behind.
+
 ## [1.8.3] — Extract panel opens beside the archive
 
 Ported from base v1.7.42.

@@ -58,3 +58,28 @@ final class AggregatorExpectedTotalTests: XCTestCase {
         XCTAssertEqual(aggregator.snapshot().fraction, 1)
     }
 }
+
+final class AggregatorPhaseTests: XCTestCase {
+    func test_singleStage() {
+        var aggregator = ProgressAggregator()
+        let id = UUID()
+        aggregator.register(id, phases: 1, expectedTotal: 1_000)
+        aggregator.update(id, processed: 500, total: 1_000)
+        XCTAssertEqual(aggregator.snapshot().fraction, 0.5, accuracy: 0.0001)
+        aggregator.finish(id)
+        XCTAssertEqual(aggregator.snapshot().fraction, 1)
+    }
+
+    func test_addedStage() {
+        var aggregator = ProgressAggregator()
+        let id = UUID()
+        aggregator.register(id, phases: 1, expectedTotal: 1_000)
+        aggregator.update(id, processed: 1_000, total: 1_000)
+        aggregator.addPhase(id)
+        aggregator.startNextPhase(id)
+        aggregator.update(id, processed: 400, total: 1_000)
+        XCTAssertEqual(aggregator.snapshot().total, 2_000)
+        aggregator.finish(id)
+        XCTAssertEqual(aggregator.snapshot().fraction, 1)
+    }
+}
